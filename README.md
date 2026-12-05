@@ -4,7 +4,8 @@
 **Universidad:** UTH  
 **Asignatura:** Arquitectura de Computadoras  
 **Catedrático:** Ing. Ricardo Lagos  
-**Grupo:** 2
+**Grupo:** 2  
+**Repositorio GitHub:** https://github.com/jeancarlomurillo223-coder/AHORCADO-GAME
 
 ---
 
@@ -93,8 +94,8 @@ Se necesita:
 ### 7.1 Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
-cd Proyecto_Ahorcado
+git clone https://github.com/jeancarlomurillo223-coder/AHORCADO-GAME.git
+cd AHORCADO-GAME
 ```
 
 ### 7.2 Configurar variables de entorno
@@ -269,68 +270,4 @@ La restauración sobre una base existente requiere verificar primero el archivo 
 docker compose exec -T db pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists < respaldo_ahorcado.dump
 ```
 
-**Importante:** este procedimiento reemplaza objetos existentes de la base de datos. Debe ejecutarse únicamente después de verificar el respaldo y tener una copia de seguridad adicional.
-
-## 13. Persistencia de datos
-
-Para comprobar que los datos sobreviven a la recreación de los contenedores:
-
-```bash
-docker compose down
-docker compose up -d
-```
-
-No utilizar `docker compose down -v`, ya que puede eliminar los volúmenes y los datos persistentes.
-
-Después del reinicio, comprobar el acceso de los usuarios y el historial de partidas.
-
-## 14. Pruebas automatizadas
-
-El proyecto utiliza el framework de pruebas de Django.
-
-Ejecutar:
-
-```bash
-docker compose exec web python manage.py test
-```
-
-Las pruebas deben verificar el funcionamiento de la lógica del juego, el cálculo de puntuación, la finalización de partidas, las acciones posteriores al final, la duplicación de jugadas y la privacidad entre usuarios.
-
-## 15. Seguridad y configuración
-
-- El archivo `.env` no se publica en GitHub.
-- Las credenciales deben mantenerse fuera del código fuente.
-- PostgreSQL no debe tener puertos publicados en el servidor público.
-- Django debe ejecutarse con Gunicorn y no con `runserver` en producción.
-- El entorno público debe utilizar `DEBUG=False`.
-- Caddy debe gestionar el acceso HTTPS.
-- Los respaldos deben conservarse fuera del servidor.
-
-## 16. Usuario de prueba
-
-**URL local:** http://localhost/
-
-**Usuario de evaluación:** pendiente de definir por el grupo.
-
-Las credenciales de evaluación deberán incorporarse cuando se prepare el entorno definitivo, evitando publicar contraseñas privadas en el repositorio.
-
----
-
-## 17. Referencias técnicas
-
-- Django: https://docs.djangoproject.com/
-- Gunicorn: https://gunicorn.org/
-- Docker Compose: https://docs.docker.com/compose/
-- Docker Engine: https://docs.docker.com/engine/
-- Caddy: https://caddyserver.com/docs/
-- PostgreSQL: https://www.postgresql.org/docs/16/
-- Kenney: https://kenney.nl/assets
-- Freesound: https://freesound.org/
-- Pixabay: https://pixabay.com/music/
-- OpenGameArt: https://opengameart.org/
-
----
-
-**AHORCADO GAME**  
-**Proyecto 2: Arquitectura de Computadoras**  
-**Grupo 2 - UTH**
+**Importante:** este procedimiento reemplaza objetos existentes de
