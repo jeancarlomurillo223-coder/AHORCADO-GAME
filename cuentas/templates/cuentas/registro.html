@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crear cuenta | AHORCADO GAME{% endblock %}
+
+{% block extra_head %}
+<style>
+    .auth-page, .auth-page * { box-sizing: border-box; }
+    .auth-page {
+        min-height: 100vh; width: 100%; display: flex;
+        justify-content: center; align-items: flex-start;
+        padding: 105px 20px 45px;
+        background: linear-gradient(rgba(8,31,39,.58),rgba(8,31,39,.72)),
+          url("{% static 'backgrounds/fondo_inicio.png' %}") center / cover fixed;
+        font-family: "Courier New", monospace; image-rendering: pixelated;
+    }
+    .auth-panel {
+        width: min(100%,570px); margin: auto; padding: 32px 35px;
+        background: #f9e6bd; border: 6px solid #713b13; border-radius: 0;
+        box-shadow: 8px 8px 0 #48240e,0 16px 35px rgba(0,0,0,.45);
+        color: #573316;
+    }
+    .auth-panel h1 {
+        color: #713b13; text-align: center; font-family: "Courier New",monospace;
+        font-size: clamp(23px,4vw,32px); font-weight: 900; line-height: 1.25;
+        margin: 0 0 10px; text-shadow: 3px 3px 0 #e8b85c; letter-spacing: 1px;
+    }
+    .auth-subtitle { text-align:center; margin:0 0 27px; color:#755333; font-size:15px; font-weight:bold; }
+    .auth-field { margin-bottom:18px; }
+    .auth-field label { display:block; margin-bottom:7px; color:#573316; font-size:14px; font-weight:900; }
+    .auth-field input {
+        display:block; width:100%; min-width:0; min-height:47px; padding:11px 13px;
+        border:3px solid #b8874c; border-radius:0; background:#fffaf0; color:#38200e;
+        font-family:"Courier New",monospace; font-size:14px; outline:none;
+    }
+    .auth-field input:focus { border-color:#e99a22; box-shadow:4px 4px 0 #713b13; }
+    .auth-errors, .auth-panel .errorlist {
+        margin:7px 0 0; padding-left:20px; color:#a32222; font-size:12px;
+        font-weight:bold; line-height:1.5;
+    }
+    .live-validation {
+        display:block; min-height:17px; margin-top:7px; font-size:12px;
+        font-weight:bold; line-height:1.5;
+    }
+    .live-validation.error { color:#a32222; }
+    .live-validation.success { color:#26733b; }
+    .password-rules {
+        list-style:none; margin:8px 0 0; padding:0; font-size:11px; line-height:1.8;
+    }
+    .password-rules li { color:#755333; }
+    .password-rules li.valid { color:#26733b; }
+    .password-rules li.invalid { color:#a32222; }
+    .validation-status {
+        display:none; margin:12px 0; padding:10px; border:2px solid #a32222;
+        background:#ffe0d5; color:#8c1717; font-size:12px; font-weight:bold;
+    }
+    .validation-status.visible { display:block; }
+    .auth-submit {
+        display:block; width:100%; min-height:57px; margin-top:18px; padding:13px;
+        border:4px solid #713b13; border-radius:0;
+        background:linear-gradient(#ffd45e,#e99a22); color:#47250b;
+        font-family:"Courier New",monospace; font-size:19px; font-weight:900;
+        letter-spacing:1px; cursor:pointer; box-shadow:5px 5px 0 #48240e;
+    }
+    .auth-submit:disabled { opacity:.55; cursor:not-allowed; filter:grayscale(.45); box-shadow:none; }
+    .auth-link { margin:25px 0 0; text-align:center; color:#755333; font-size:14px; line-height:1.7; }
+    .auth-link a { color:#9a5715; font-weight:900; text-decoration:underline; }
+    @media(max-width:600px) {
+        .auth-page { padding:100px 12px 30px; background-attachment:scroll; }
+        .auth-panel { padding:24px 19px; box-shadow:5px 5px 0 #48240e; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="auth-panel">
+    <h1>CREAR CUENTA</h1>
+    <p class="auth-subtitle">¡Prepara tu aventura!</p>
+
+    <form method="POST" id="registro-form" novalidate>
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+
+          {% if field.name != "password1" and field.name != "password2" and field.help_text %}
+            <div class="auth-help">{{ field.help_text|safe }}</div>
+          {% endif %}
+
+          {% if field.errors %}
+            <div class="auth-errors">{{ field.errors }}</div>
+          {% endif %}
+
+          <small class="live-validation" data-for="{{ field.name }}" aria-live="polite"></small>
+
+          {% if field.name == "password1" %}
+            <ul class="password-rules" id="password-rules">
+              <li data-rule="length">○ Mínimo 8 caracteres.</li>
+              <li data-rule="similarity">○ No debe parecerse a tus datos personales.</li>
+              <li data-rule="common">○ No debe ser una contraseña común.</li>
+              <li data-rule="numeric">○ No puede ser completamente numérica.</li>
+            </ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      {% if form.non_field_errors %}
+        <div class="auth-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div id="validation-status" class="validation-status" role="status" aria-live="polite"></div>
+
+      <button class="auth-submit" id="registro-submit" type="submit" disabled>
+        REGISTRARME
+      </button>
+    </form>
+
+    <p class="auth-link">
+      ¿Ya tienes cuenta?
+      <a href="{% url 'cuentas:login' %}">Iniciar sesión</a>
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+    const form = document.getElementById("registro-form");
+    if (!form) return;
+
+    const button = document.getElementById("registro-submit");
+    const statusBox = document.getElementById("validation-status");
+    const fields = ["username", "email", "alias", "password1", "password2"];
+    const inputs = {};
+    const messages = {};
+
+    fields.forEach(function (name) {
+        inputs[name] = form.querySelector('[name="' + name + '"]');
+        messages[name] = form.querySelector('[data-for="' + name + '"]');
+    });
+
+    const csrf = form.querySelector('[name="csrfmiddlewaretoken"]').value;
+    let timer = null;
+    let requestNumber = 0;
+    let allValid = false;
+
+    function message(name, text, valid) {
+        const el = messages[name];
+        if (!el) return;
+        el.textContent = text || "";
+        el.className = "live-validation";
+        if (text) el.classList.add(valid ? "success" : "error");
+    }
+
+    function showRules(rules) {
+        const descriptions = {
+            length: "Mínimo 8 caracteres.",
+            similarity: "No debe parecerse a tus datos personales.",
+            common: "No debe ser una contraseña común.",
+            numeric: "No puede ser completamente numérica."
+        };
+
+        Object.keys(descriptions).forEach(function (key) {
+            const li = document.querySelector('#password-rules [data-rule="' + key + '"]');
+            if (li) {
+                li.className = "";
+                li.textContent = "○ " + descriptions[key];
+            }
+        });
+
+        (rules || []).forEach(function (rule) {
+            const li = document.querySelector('#password-rules [data-rule="' + rule.key + '"]');
+            if (!li) return;
+            li.className = rule.valid ? "valid" : "invalid";
+            li.textContent = (rule.valid ? "✓ " : "✕ ") + descriptions[rule.key];
+        });
+    }
+
+    async function runValidation(currentRequest) {
+        const params = new URLSearchParams();
+        fields.forEach(function (name) {
+            params.append(name, inputs[name] ? inputs[name].value : "");
+        });
+
+        try {
+            const response = await fetch("{% url 'cuentas:validar_registro' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                    "X-CSRFToken": csrf,
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                body: params.toString(),
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                const detail = response.status === 403
+                    ? "El servidor rechazó la validación (CSRF 403). Recarga la página."
+                    : "El servidor respondió con el error " + response.status + ".";
+                throw new Error(detail);
+            }
+
+            const data = await response.json();
+            if (currentRequest !== requestNumber) return;
+
+            fields.forEach(function (name) {
+                const error = data.errors[name];
+                if (error) {
+                    message(name, error, false);
+                } else if (name === "alias" && !inputs[name].value.trim()) {
+                    message(name, "Alias opcional.", true);
+                } else if (inputs[name].value.trim()) {
+                    message(name, "Correcto.", true);
+                } else {
+                    message(name, "", true);
+                }
+            });
+
+            showRules(data.password_rules);
+            allValid = data.valid;
+            button.disabled = !allValid;
+            statusBox.className = "validation-status";
+            statusBox.textContent = "";
+        } catch (error) {
+            if (currentRequest !== requestNumber) return;
+            allValid = false;
+            button.disabled = true;
+            statusBox.textContent = error.message + " Comprueba la conexión y vuelve a intentarlo.";
+            statusBox.className = "validation-status visible";
+        }
+    }
+
+    function validate() {
+        clearTimeout(timer);
+        requestNumber += 1;
+        const currentRequest = requestNumber;
+        allValid = false;
+        button.disabled = true;
+        statusBox.className = "validation-status";
+        statusBox.textContent = "";
+        timer = setTimeout(function () {
+            runValidation(currentRequest);
+        }, 300);
+    }
+
+    fields.forEach(function (name) {
+        if (!inputs[name]) return;
+        inputs[name].addEventListener("input", validate);
+        inputs[name].addEventListener("change", validate);
+    });
+
+    form.addEventListener("submit", function (event) {
+        if (!allValid) {
+            event.preventDefault();
+            button.disabled = true;
+        }
+    });
+
+    validate();
+})();
+</script>
+{% endblock %}
+
+<a href="javascript:history.back()" class="boton-retroceso">&lt; VOLVER</a>

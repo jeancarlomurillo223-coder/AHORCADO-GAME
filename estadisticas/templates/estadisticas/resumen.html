@@ -1,0 +1,524 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mis estadísticas | AHORCADO GAME{% endblock %}
+
+{% block extra_head %}
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px 18px;
+            font-family: "Courier New", monospace;
+            background:
+                linear-gradient(#102b36bb, #102b36dd),
+                url("{% static 'backgrounds/fondo_inicio.png' %}")
+                center / cover fixed;
+            color: #573316;
+            image-rendering: pixelated;
+        }
+
+        .contenedor {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .panel {
+            background: #f9e6bd;
+            border: 5px solid #713b13;
+            border-radius: 0;
+            padding: 30px;
+            box-shadow: 7px 7px 0 #48240e;
+        }
+
+        h1 {
+            text-align: center;
+            color: #713b13;
+            font-size: 32px;
+            text-shadow: 2px 2px #e8b85c;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #755333;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: #713b13;
+            margin: 32px 0 15px;
+            font-size: 21px;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .tarjeta {
+            background: #f3d6a5;
+            border: 3px solid #713b13;
+            border-radius: 0;
+            padding: 20px 12px;
+            box-shadow: 4px 4px 0 #b8874c;
+            text-align: center;
+        }
+
+        .tarjeta span {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta strong {
+            display: block;
+            font-size: 27px;
+            color: #713b13;
+        }
+
+        .graficos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .grafico {
+            background: #fff3d9;
+            border: 4px solid #713b13;
+            border-radius: 0;
+            padding: 20px;
+            min-width: 0;
+            box-shadow: 5px 5px 0 #48240e;
+        }
+
+        .grafico h3 {
+            color: #713b13;
+            text-align: center;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .grafico-visual {
+            display: block;
+            width: 100%;
+            height: 280px;
+            image-rendering: pixelated;
+            shape-rendering: crispEdges;
+        }
+
+        .grafico-visual text {
+            font-family: "Courier New", monospace;
+            font-weight: 900;
+            fill: #573316;
+        }
+
+        .sin-datos {
+            display: grid;
+            place-items: center;
+            height: 260px;
+            color: #755333;
+            font-family: "Courier New", monospace;
+            font-weight: 900;
+            text-align: center;
+            border: 3px dashed #b8874c;
+            background: #f9e6bd;
+        }
+
+        .grafico-completo {
+            grid-column: 1 / -1;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff3d9;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: center;
+            border: 1px solid #c59a64;
+        }
+
+        th {
+            background: #e9b85c;
+            color: #573316;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 25px;
+            background: #fff3d9;
+            border: 2px solid #713b13;
+            border-radius: 0;
+        }
+
+        .boton {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 14px 25px;
+            background: linear-gradient(#ffd45e, #e99a22);
+            border: 3px solid #713b13;
+            border-radius: 0;
+            color: #47250b;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 4px 0 #713b13;
+        }
+
+        .boton:hover {
+            filter: brightness(1.08);
+        }
+
+        @media (max-width: 750px) {
+            .graficos {
+                grid-template-columns: 1fr;
+            }
+
+            .grafico-completo {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .tarjetas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .panel {
+                padding: 20px 13px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+
+
+<main class="contenedor">
+<section class="panel">
+
+    <h1>MI PROGRESO</h1>
+
+    <p class="subtitulo">
+        Estadísticas de tus aventuras
+    </p>
+
+    <!-- TARJETAS DE ESTADÍSTICAS -->
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <span>PARTIDAS JUGADAS</span>
+            <strong>{{ total_partidas }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>VICTORIAS</span>
+            <strong>{{ total_ganadas }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>DERROTAS</span>
+            <strong>{{ perdidas }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>TIEMPO AGOTADO</span>
+            <strong>{{ tiempo_agotado }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>PARTIDAS ABANDONADAS</span>
+            <strong>{{ abandonadas }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>PORCENTAJE DE VICTORIAS</span>
+            <strong>{{ porcentaje_victorias }}%</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>PUNTOS ACUMULADOS</span>
+            <strong>{{ puntos_totales }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>MEJOR PUNTUACIÓN</span>
+            <strong>{{ mejor_puntaje }}</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>DURACIÓN PROMEDIO</span>
+            <strong>{{ promedio_duracion }} s</strong>
+        </div>
+
+    </div>
+
+    <!-- GRÁFICOS -->
+
+    <h2>GRÁFICOS DE RENDIMIENTO</h2>
+
+    <div class="graficos">
+
+        <div class="grafico">
+            <h3>RESULTADOS DE TUS PARTIDAS</h3>
+            <div id="graficoResultados" class="grafico-visual" role="img" aria-label="Resultados de tus partidas"></div>
+        </div>
+
+        <div class="grafico">
+            <h3>PUNTUACIÓN MEDIA POR DIFICULTAD</h3>
+            <div id="graficoDificultad" class="grafico-visual" role="img" aria-label="Puntuación media por dificultad"></div>
+        </div>
+
+        <div class="grafico grafico-completo">
+            <h3>EVOLUCIÓN DE TUS PUNTUACIONES</h3>
+            <div id="graficoEvolucion" class="grafico-visual" role="img" aria-label="Evolución de tus puntuaciones"></div>
+        </div>
+
+    </div>
+
+    <!-- MEJORES PARTIDAS -->
+
+    <h2>MEJORES PARTIDAS</h2>
+
+    {% if mejores_partidas %}
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Dificultad</th>
+                    <th>Puntuación</th>
+                    <th>Errores</th>
+                    <th>Duración</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for partida in mejores_partidas %}
+                <tr>
+                    <td>{{ partida.get_dificultad_display }}</td>
+                    <td>{{ partida.puntaje }}</td>
+                    <td>{{ partida.errores }}</td>
+                    <td>{{ partida.duracion_segundos }} s</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <p class="vacio">
+        Todavía no tienes victorias registradas.
+    </p>
+
+    {% endif %}
+
+    <!-- HISTORIAL RECIENTE -->
+
+    <h2>HISTORIAL RECIENTE</h2>
+
+    {% if partidas_recientes %}
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Dificultad</th>
+                    <th>Resultado</th>
+                    <th>Puntos</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for partida in partidas_recientes %}
+                <tr>
+                    <td>{{ partida.inicio_servidor|date:"d/m/Y H:i" }}</td>
+                    <td>{{ partida.get_dificultad_display }}</td>
+                    <td>{{ partida.get_estado_display }}</td>
+                    <td>{{ partida.puntaje }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <p class="vacio">
+        Todavía no has terminado ninguna partida.
+    </p>
+
+    {% endif %}
+
+    <a href="{% url 'juego:menu' %}" class="boton">
+        VOLVER AL MENÚ
+    </a>
+
+</section>
+</main>
+
+<!-- DATOS GENERADOS POR DJANGO -->
+{{ grafico_resultados|json_script:"datos-resultados" }}
+{{ grafico_dificultad|json_script:"datos-dificultad" }}
+{{ grafico_evolucion|json_script:"datos-evolucion" }}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    "use strict";
+
+    function readData(id) {
+        const node = document.getElementById(id);
+        if (!node) return { labels: [], datos: [] };
+        try {
+            const parsed = JSON.parse(node.textContent || "{}");
+            return {
+                labels: Array.isArray(parsed.labels) ? parsed.labels : [],
+                datos: Array.isArray(parsed.datos) ? parsed.datos.map(Number) : []
+            };
+        } catch (error) {
+            console.error("Error leyendo datos estadísticos:", id, error);
+            return { labels: [], datos: [] };
+        }
+    }
+
+    function svgBase(label) {
+        return '<svg viewBox="0 0 640 280" width="100%" height="280" role="img" aria-label="' +
+            label + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">';
+    }
+
+    function showEmpty(target, message) {
+        target.innerHTML = '<div class="sin-datos">' + message + '</div>';
+    }
+
+    function renderDonut(target, data) {
+        const values = data.datos.filter(v => Number.isFinite(v) && v > 0);
+        const labels = data.labels;
+        if (!values.length) {
+            showEmpty(target, "TODAVÍA NO HAY RESULTADOS PARA GRAFICAR");
+            return;
+        }
+
+        const colors = ["#4b9b62", "#c45b45", "#e9b85c", "#a77b54"];
+        const total = values.reduce((a, b) => a + b, 0);
+        let angle = -Math.PI / 2;
+        let svg = svgBase("Gráfico circular de resultados");
+        const cx = 190, cy = 135, r = 88, inner = 48;
+
+        values.forEach((value, i) => {
+            const next = angle + (value / total) * Math.PI * 2;
+            const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+            const x2 = cx + r * Math.cos(next), y2 = cy + r * Math.sin(next);
+            const ix2 = cx + inner * Math.cos(next), iy2 = cy + inner * Math.sin(next);
+            const ix1 = cx + inner * Math.cos(angle), iy1 = cy + inner * Math.sin(angle);
+            const large = next - angle > Math.PI ? 1 : 0;
+            const path = `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} L ${ix2} ${iy2} A ${inner} ${inner} 0 ${large} 0 ${ix1} ${iy1} Z`;
+            svg += `<path d="${path}" fill="${colors[i % colors.length]}" stroke="#713b13" stroke-width="4"/>`;
+            angle = next;
+        });
+
+        svg += `<text x="${cx}" y="${cy + 7}" text-anchor="middle" font-size="25">${total}</text>`;
+        labels.forEach((label, i) => {
+            const y = 70 + i * 38;
+            svg += `<rect x="360" y="${y - 15}" width="18" height="18" fill="${colors[i % colors.length]}" stroke="#713b13" stroke-width="2"/>`;
+            svg += `<text x="390" y="${y}" font-size="17">${String(label).slice(0, 22)}: ${values[i] ?? 0}</text>`;
+        });
+        target.innerHTML = svg + "</svg>";
+    }
+
+    function renderBars(target, data) {
+        if (!data.labels.length || !data.datos.length) {
+            showEmpty(target, "SIN PUNTUACIONES REGISTRADAS POR DIFICULTAD");
+            return;
+        }
+
+        const max = Math.max(1, ...data.datos.filter(Number.isFinite));
+        let svg = svgBase("Puntuación media por dificultad");
+        const left = 70, bottom = 230, chartHeight = 175;
+        svg += `<path d="M ${left} 35 V ${bottom} H 610" fill="none" stroke="#713b13" stroke-width="4"/>`;
+
+        data.labels.forEach((label, i) => {
+            const value = Number(data.datos[i]) || 0;
+            const x = 115 + i * 165;
+            const height = Math.max(2, (value / max) * chartHeight);
+            svg += `<rect x="${x}" y="${bottom - height}" width="78" height="${height}" fill="${["#e9b85c", "#c98c45", "#b96b4e"][i % 3]}" stroke="#713b13" stroke-width="4"/>`;
+            svg += `<text x="${x + 39}" y="${bottom - height - 10}" text-anchor="middle" font-size="16">${Math.round(value)}</text>`;
+            svg += `<text x="${x + 39}" y="258" text-anchor="middle" font-size="16">${String(label).slice(0, 10)}</text>`;
+        });
+        target.innerHTML = svg + "</svg>";
+    }
+
+    function renderLine(target, data) {
+        const points = data.datos.map(Number).filter(Number.isFinite);
+        if (!points.length) {
+            showEmpty(target, "JUEGA PARTIDAS PARA VER TU EVOLUCIÓN");
+            return;
+        }
+
+        const max = Math.max(1, ...points);
+        const min = Math.min(0, ...points);
+        const range = Math.max(1, max - min);
+        const coords = points.map((value, i) => {
+            const x = points.length === 1 ? 320 : 45 + i * (550 / (points.length - 1));
+            const y = 220 - ((value - min) / range) * 170;
+            return [x, y];
+        });
+
+        let svg = svgBase("Evolución de puntuaciones");
+        svg += '<path d="M 40 30 V 230 H 610" fill="none" stroke="#713b13" stroke-width="4"/>';
+        svg += `<polyline points="${coords.map(p => p.join(",")).join(" ")}" fill="none" stroke="#a65e1b" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>`;
+        coords.forEach((p, i) => {
+            svg += `<rect x="${p[0] - 6}" y="${p[1] - 6}" width="12" height="12" fill="#e9b85c" stroke="#713b13" stroke-width="3"/>`;
+            if (i === 0 || i === coords.length - 1 || i % 3 === 0) {
+                svg += `<text x="${p[0]}" y="${Math.max(18, p[1] - 14)}" text-anchor="middle" font-size="13">${points[i]}</text>`;
+            }
+        });
+        target.innerHTML = svg + "</svg>";
+    }
+
+    function initCharts() {
+        const resultsTarget = document.getElementById("graficoResultados");
+        const difficultyTarget = document.getElementById("graficoDificultad");
+        const evolutionTarget = document.getElementById("graficoEvolucion");
+        if (!resultsTarget || !difficultyTarget || !evolutionTarget) return;
+
+        renderDonut(resultsTarget, readData("datos-resultados"));
+        renderBars(difficultyTarget, readData("datos-dificultad"));
+        renderLine(evolutionTarget, readData("datos-evolucion"));
+    }
+
+    document.addEventListener("DOMContentLoaded", initCharts);
+    document.addEventListener("turbo:load", initCharts);
+    initCharts();
+})();
+</script>
+{% endblock %}
+<a href="javascript:history.back()" class="boton-retroceso">
+    &lt; VOLVER
+</a>

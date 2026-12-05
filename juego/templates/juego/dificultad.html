@@ -1,0 +1,225 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Seleccionar dificultad | AHORCADO GAME{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        min-height: 100vh;
+        background:
+            linear-gradient(#102b36aa, #102b36dd),
+            url("{% static 'backgrounds/fondo_inicio.png' %}")
+            center / cover fixed;
+        font-family: Arial, sans-serif;
+    }
+
+    .pantalla-dificultad {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 90px 20px 30px;
+    }
+
+    .panel-dificultad {
+        width: 100%;
+        max-width: 650px;
+        padding: 35px;
+        background: #f9e6bd;
+        border: 5px solid #713b13;
+        box-shadow:
+            inset 5px 5px 0 #fff0cf,
+            8px 8px 0 #48240e,
+            12px 12px 25px #0009;
+        text-align: center;
+    }
+
+    .panel-dificultad h1 {
+        color: #713b13;
+        font-size: 30px;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px #e8b85c;
+    }
+
+    .subtitulo-dificultad {
+        color: #755333;
+        margin-bottom: 28px;
+        line-height: 1.5;
+    }
+
+    .opciones-dificultad {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-nivel {
+        width: 100%;
+    }
+
+    .nivel {
+        width: 100%;
+        padding: 20px;
+        border: 4px solid #713b13;
+        border-radius: 0;
+        background: #f2b735;
+        color: #47250b;
+        cursor: pointer;
+        box-shadow:
+            inset 4px 4px 0 #ffe58a,
+            inset -4px -4px 0 #bd7419,
+            6px 6px 0 #48240e;
+        text-align: left;
+        font-family: "Courier New", monospace;
+        transition: none;
+    }
+
+    .nivel:hover {
+        filter: brightness(1.12);
+    }
+
+    .nivel:active {
+        transform: translate(5px, 5px);
+        box-shadow:
+            inset 4px 4px 0 #bd7419,
+            inset -4px -4px 0 #ffe58a,
+            1px 1px 0 #48240e;
+    }
+
+    .nivel strong {
+        display: block;
+        font-size: 23px;
+        margin-bottom: 8px;
+        font-weight: 900;
+    }
+
+    .nivel span {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .nivel.normal {
+        background: #d6b27a;
+        box-shadow:
+            inset 4px 4px 0 #f5dcb0,
+            inset -4px -4px 0 #a77b45,
+            6px 6px 0 #48240e;
+    }
+
+    .nivel.dificil {
+        background: #bd7657;
+        box-shadow:
+            inset 4px 4px 0 #e6b49b,
+            inset -4px -4px 0 #8e4934,
+            6px 6px 0 #48240e;
+    }
+
+    .volver-dificultad {
+        display: inline-block;
+        margin-top: 32px;
+        padding: 10px 15px;
+        color: #8a321e;
+        font-family: "Courier New", monospace;
+        font-weight: 900;
+        text-decoration: none;
+        border: 3px solid transparent;
+    }
+
+    .volver-dificultad:hover {
+        background: #f3d6a5;
+        border-color: #713b13;
+    }
+
+    @media (max-width: 520px) {
+        .pantalla-dificultad {
+            padding: 100px 15px 25px;
+        }
+
+        .panel-dificultad {
+            padding: 25px 18px;
+        }
+
+        .panel-dificultad h1 {
+            font-size: 25px;
+        }
+
+        .nivel {
+            padding: 16px;
+        }
+    }
+</style>
+
+<section class="pantalla-dificultad">
+
+    <div class="panel-dificultad">
+
+        <h1>SELECCIONA TU DIFICULTAD</h1>
+
+        <p class="subtitulo-dificultad">
+            Elige el nivel de desafío para tu próxima aventura.
+        </p>
+
+        <div class="opciones-dificultad">
+
+            <form class="form-nivel"
+                  method="POST"
+                  action="{% url 'juego:nueva_partida' %}">
+
+                {% csrf_token %}
+                <input type="hidden" name="dificultad" value="FACIL">
+
+                <button class="nivel pixel-btn" type="submit">
+                    <strong>FÁCIL</strong>
+                    <span>7 errores · 120 segundos · 2 pistas</span>
+                </button>
+
+            </form>
+
+            <form class="form-nivel"
+                  method="POST"
+                  action="{% url 'juego:nueva_partida' %}">
+
+                {% csrf_token %}
+                <input type="hidden" name="dificultad" value="NORMAL">
+
+                <button class="nivel normal pixel-btn" type="submit">
+                    <strong>NORMAL</strong>
+                    <span>6 errores · 100 segundos · 1 pista</span>
+                </button>
+
+            </form>
+
+            <form class="form-nivel"
+                  method="POST"
+                  action="{% url 'juego:nueva_partida' %}">
+
+                {% csrf_token %}
+                <input type="hidden" name="dificultad" value="DIFICIL">
+
+                <button class="nivel dificil pixel-btn" type="submit">
+                    <strong>DIFÍCIL</strong>
+                    <span>5 errores · 90 segundos · Sin pistas</span>
+                </button>
+
+            </form>
+
+        </div>
+
+        <a href="{% url 'juego:menu' %}"
+           class="volver-dificultad">
+
+            VOLVER AL MENÚ
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+<a href="javascript:history.back()" class="boton-retroceso">
+    &lt; VOLVER
+</a>

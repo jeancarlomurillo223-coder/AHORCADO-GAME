@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Menú | AHORCADO GAME{% endblock %}
+
+{% block extra_head %}
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        min-height: 100%;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    body {
+        min-height: 100vh;
+        background:
+            linear-gradient(
+                rgba(16, 43, 54, 0.48),
+                rgba(16, 43, 54, 0.62)
+            ),
+            url("{% static 'backgrounds/fondo_inicio.png' %}")
+            center center / cover fixed no-repeat;
+        font-family: Arial, sans-serif;
+    }
+
+    #contenido-principal {
+        width: 100%;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 35px 20px;
+        overflow: visible;
+    }
+
+    .panel-menu {
+        position: relative;
+        width: min(100%, 520px);
+        padding: 38px;
+        margin: auto;
+        text-align: center;
+        background: #f9e6bd;
+        border: 5px solid #713b13;
+        box-shadow:
+            0 8px 0 #48240e,
+            0 15px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .panel-menu h1 {
+        color: #713b13;
+        font-family: 'Press Start 2P', monospace;
+        font-size: clamp(20px, 4vw, 28px);
+        line-height: 1.6;
+        margin: 0 0 16px;
+        text-shadow: 3px 3px #e8b85c;
+    }
+
+    .bienvenida {
+        color: #755333;
+        font-size: 17px;
+        margin: 0 0 30px;
+        line-height: 1.8;
+    }
+
+    .opciones-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .boton-menu {
+        display: block;
+        width: 100%;
+        padding: 17px 12px;
+        background: linear-gradient(180deg, #ffd45e, #e99a22);
+        border: 3px solid #713b13;
+        border-radius: 0;
+        color: #47250b;
+        font-family: 'Press Start 2P', monospace;
+        font-size: clamp(10px, 2vw, 13px);
+        line-height: 1.8;
+        font-weight: 900;
+        text-decoration: none;
+        box-shadow: 4px 4px 0 #48240e;
+        cursor: pointer;
+        transition: transform 0.08s linear, filter 0.08s linear;
+        image-rendering: pixelated;
+    }
+
+    .boton-menu:hover {
+        filter: brightness(1.12);
+        color: #47250b;
+    }
+
+    .boton-menu:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 #48240e;
+    }
+
+    .secundario {
+        background: linear-gradient(180deg, #f5dcb0, #d6b27a);
+    }
+
+    .boton-menu small {
+        display: block;
+        margin-top: 8px;
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+    .instrucciones-btn {
+        background: linear-gradient(180deg, #e8d29c, #c49a5a);
+    }
+
+    .cerrar {
+        margin-top: 28px;
+        padding: 8px 12px;
+        background: #b85e43;
+        border: 3px solid #713b13;
+        border-radius: 0;
+        color: #fff0cf;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 9px;
+        box-shadow: 3px 3px 0 #48240e;
+        cursor: pointer;
+    }
+
+    .cerrar:hover {
+        filter: brightness(1.12);
+    }
+
+    .cerrar:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 #48240e;
+    }
+
+    @media (max-width: 600px) {
+        #contenido-principal {
+            padding: 100px 14px 25px;
+        }
+
+        .panel-menu {
+            padding: 25px 18px;
+        }
+
+        .panel-menu h1 {
+            font-size: 18px;
+        }
+
+        .bienvenida {
+            font-size: 14px;
+        }
+
+        .boton-menu {
+            padding: 14px 8px;
+        }
+    }
+
+    @media (max-height: 650px) and (min-width: 601px) {
+        #contenido-principal {
+            padding-top: 35px;
+            padding-bottom: 35px;
+        }
+
+        .panel-menu {
+            padding: 25px 32px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="panel-menu">
+
+    <h1>AHORCADO GAME</h1>
+
+    <p class="bienvenida">
+        ¡Bienvenido, {{ alias }}!
+        <br>
+        ¿Qué aventura quieres comenzar?
+    </p>
+
+    <div class="opciones-menu">
+
+        <a href="{% url 'juego:dificultad' %}"
+           class="boton-menu">
+            COMENZAR PARTIDA
+        </a>
+
+        <a href="{% url 'estadisticas:resumen' %}"
+           class="boton-menu secundario">
+
+            MIS ESTADÍSTICAS
+
+            <small>
+                CONSULTAR MI PROGRESO
+            </small>
+
+        </a>
+
+        <a href="{% url 'juego:instrucciones' %}"
+           class="boton-menu instrucciones-btn">
+            INSTRUCCIONES
+        </a>
+
+    </div>
+
+    <form method="POST" action="{% url 'cuentas:logout' %}">
+        {% csrf_token %}
+
+        <button type="submit" class="cerrar">
+            CERRAR SESIÓN
+        </button>
+    </form>
+
+</section>
+
+{% endblock %}

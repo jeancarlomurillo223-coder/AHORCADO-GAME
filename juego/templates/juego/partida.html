@@ -1,0 +1,1122 @@
+{% extends "base.html" %}
+{% load static %}
+{% block music_src %}{% static 'audio/sonido_pista.mp3' %}{% endblock %}
+{% block title %}Partida | AHORCADO GAME{% endblock %}
+
+{% block extra_head %}
+<style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(#102b36c9, #102b36e8),
+                url("{% static 'backgrounds/fondo_inicio.png' %}")
+                center / cover fixed;
+            font-family: Arial, sans-serif;
+            color: #47250b;
+            padding: 25px;
+        }
+
+        .contenedor {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: #f9e6bd;
+            border: 5px solid #713b13;
+            border-radius: 12px;
+            box-shadow: 0 9px 0 #48240e, 0 15px 35px #0008;
+            padding: 25px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: #713b13;
+            font-size: 32px;
+            text-shadow: 2px 2px #e8b85c;
+        }
+
+        .dificultad {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 7px 16px;
+            background: #e9bd72;
+            border: 2px solid #713b13;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .marcadores {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .marcador {
+            text-align: center;
+            background: #f2d5a0;
+            border: 2px solid #b8874c;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .marcador span {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .marcador strong {
+            font-size: 24px;
+        }
+
+        #temporizador {
+            color: #23703b;
+        }
+
+        #temporizador.urgente {
+            color: #b3261e;
+        }
+
+        .zona-juego {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .seccion {
+            background: #fff1d3;
+            border: 3px solid #b8874c;
+            border-radius: 9px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .seccion h2 {
+            color: #713b13;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .dibujo {
+            width: 100%;
+            max-width: 320px;
+            height: 260px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .categoria {
+            margin-top: 10px;
+            color: #755333;
+            font-weight: bold;
+        }
+
+        .palabra {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 22px 0;
+            min-height: 48px;
+        }
+
+        .letra-oculta {
+            width: 35px;
+            height: 43px;
+            border-bottom: 4px solid #713b13;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .espacio {
+            width: 18px;
+            border-bottom: none;
+        }
+
+        .teclado {
+            min-height: 125px;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .tecla {
+            padding: 11px 3px;
+            border: 2px solid #713b13;
+            border-radius: 6px;
+            background: linear-gradient(#ffd45e, #e99a22);
+            color: #47250b;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #713b13;
+        }
+
+        .tecla:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(1px);
+        }
+
+        .tecla:disabled {
+            background: #c9b89b;
+            color: #76634c;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .entrada-palabra {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .entrada-palabra input {
+            min-width: 0;
+            flex: 1;
+            padding: 11px;
+            border: 2px solid #b8874c;
+            border-radius: 6px;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        .boton {
+            padding: 11px 16px;
+            border: 2px solid #713b13;
+            border-radius: 6px;
+            background: linear-gradient(#ffd45e, #e99a22);
+            color: #47250b;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .boton:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .pista {
+            background: linear-gradient(#f5dcb0, #d6b27a);
+        }
+
+        .abandonar {
+            background: linear-gradient(#d9a18a, #b96b4e);
+        }
+
+        #mensaje {
+            display: none;
+            padding: 13px;
+            margin-top: 18px;
+            border-radius: 7px;
+            text-align: center;
+            font-weight: bold;
+            background: #f2d5a0;
+        }
+
+        /* Pantalla de resultado con ilustraciones PNG transparentes */
+        #resultado {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-y: auto;
+            background: rgba(8, 18, 25, 0.78);
+            backdrop-filter: blur(2px);
+        }
+
+        .resultado-contenido {
+            width: min(620px, 100%);
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            padding: 22px;
+            text-align: center;
+            background: rgba(249, 230, 189, 0.97);
+            border: 5px solid #713b13;
+            border-radius: 0;
+            box-shadow: 8px 8px 0 #281306, 0 18px 45px #0009;
+        }
+
+        #imagen-resultado {
+            display: block;
+            width: min(100%, 520px);
+            max-height: 42vh;
+            object-fit: contain;
+            margin: 0 auto 12px;
+            image-rendering: pixelated;
+        }
+
+        #resultado h2 {
+            margin: 8px 0 12px;
+            color: #713b13;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(13px, 2.2vw, 19px);
+            line-height: 1.7;
+        }
+
+        #resultado p {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        #resultado .boton {
+            display: inline-block;
+            margin-top: 14px;
+            text-decoration: none;
+        }
+
+        @keyframes entradaResultado {
+            from { opacity: 0; transform: translateY(16px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        #resultado[style*="display: flex"] .resultado-contenido {
+            animation: entradaResultado .28s ease-out;
+        }
+
+        @media (max-width: 600px) {
+            #resultado { padding: 12px; }
+            .resultado-contenido { padding: 14px; }
+            #imagen-resultado { max-height: 34vh; }
+        }
+
+        /* TABLETS Y PANTALLAS MEDIANAS */
+        @media (max-width: 900px) {
+            body {
+                padding: 16px;
+                background-attachment: scroll;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .zona-juego {
+                gap: 12px;
+            }
+
+            .seccion {
+                padding: 14px;
+            }
+
+            .dibujo {
+                height: 230px;
+            }
+
+            .letra-oculta {
+                width: 29px;
+                height: 38px;
+                font-size: 22px;
+            }
+
+            .teclado {
+            min-height: 125px;
+                gap: 6px;
+            }
+
+            .tecla {
+                padding: 10px 2px;
+                font-size: 15px;
+            }
+
+            .entrada-palabra input {
+                font-size: 13px;
+            }
+        }
+
+        /* CELULARES */
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+                background-attachment: scroll;
+            }
+
+            .contenedor {
+                width: 100%;
+            }
+
+            .panel {
+                padding: 13px;
+                border-width: 3px;
+            }
+
+            header {
+                margin-bottom: 14px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .marcadores {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+                margin-bottom: 12px;
+            }
+
+            .marcador {
+                padding: 9px 4px;
+            }
+
+            .marcador span {
+                font-size: 10px;
+            }
+
+            .marcador strong {
+                font-size: 19px;
+            }
+
+            .zona-juego {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .seccion {
+                padding: 14px 10px;
+            }
+
+            .seccion h2 {
+                font-size: 17px;
+            }
+
+            .dibujo {
+                height: 215px;
+            }
+
+            .palabra {
+                gap: 6px;
+                margin: 16px 0;
+            }
+
+            .letra-oculta {
+                width: 27px;
+                height: 36px;
+                font-size: 21px;
+            }
+
+            .teclado {
+            min-height: 125px;
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+                gap: 5px;
+                margin-top: 12px;
+            }
+
+            .tecla {
+                min-width: 0;
+                min-height: 41px;
+                padding: 7px 1px;
+                font-size: 14px;
+            }
+
+            .entrada-palabra {
+                gap: 6px;
+                margin-top: 14px;
+            }
+
+            .entrada-palabra input {
+                width: 0;
+                padding: 10px 7px;
+                font-size: 12px;
+            }
+
+            .boton {
+                padding: 10px 11px;
+                font-size: 12px;
+            }
+
+            .acciones {
+                gap: 8px;
+                margin-top: 15px;
+            }
+
+            #resultado {
+                padding: 14px 10px;
+            }
+
+            #resultado h2 {
+                font-size: 20px;
+            }
+        }
+
+        /* CELULARES PEQUEÑOS */
+        @media (max-width: 400px) {
+            body {
+                padding: 7px;
+            }
+
+            .panel {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .marcador span {
+                font-size: 9px;
+            }
+
+            .marcador strong {
+                font-size: 16px;
+            }
+
+            .dibujo {
+                height: 190px;
+            }
+
+            .teclado {
+            min-height: 125px;
+                gap: 4px;
+            }
+
+            .tecla {
+                min-height: 37px;
+                font-size: 12px;
+            }
+
+            .letra-oculta {
+                width: 23px;
+                font-size: 18px;
+            }
+
+            .entrada-palabra input {
+                font-size: 11px;
+            }
+
+            .boton {
+                padding: 9px 8px;
+                font-size: 11px;
+            }
+        }
+
+        /* Evita bloquear el desplazamiento cuando el resultado queda debajo de la pantalla. */
+        html {
+            min-height: 100%;
+            height: auto;
+            overflow-x: hidden;
+            overflow-y: auto !important;
+        }
+
+        body {
+            min-height: 100vh;
+            height: auto !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        #contenido-principal {
+            min-height: 100vh;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Al perder, el personaje adopta una postura más recogida. */
+        #partes-dibujo.personaje-derrotado #brazo-izquierdo {
+            d: path("M205 110 L190 137");
+        }
+
+        #partes-dibujo.personaje-derrotado #brazo-derecho {
+            d: path("M205 110 L220 137");
+        }
+
+        #partes-dibujo.personaje-derrotado #pierna-izquierda {
+            d: path("M205 165 L190 201");
+        }
+
+        #partes-dibujo.personaje-derrotado #pierna-derecha {
+            d: path("M205 165 L220 201");
+        }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="contenedor">
+    <div class="panel">
+
+        <header>
+            <h1>AHORCADO GAME</h1>
+            <div class="dificultad">
+                DIFICULTAD: {{ dificultad }}
+            </div>
+        </header>
+
+        <section class="marcadores">
+
+            <div class="marcador">
+                <span>TIEMPO RESTANTE</span>
+                <strong id="temporizador">--:--</strong>
+            </div>
+
+            <div class="marcador">
+                <span>ERRORES</span>
+                <strong id="contador-errores">0 / 0</strong>
+            </div>
+
+            <div class="marcador">
+                <span>PISTAS DISPONIBLES</span>
+                <strong id="contador-pistas">0</strong>
+            </div>
+
+        </section>
+
+        <section class="zona-juego">
+
+            <div class="seccion">
+                <h2>PROGRESO DEL JUEGO</h2>
+
+                <svg class="dibujo"
+                     viewBox="0 0 300 260"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <g fill="none"
+                       stroke="#713b13"
+                       stroke-width="7"
+                       stroke-linecap="round">
+
+                        <path d="M35 240 H265"/>
+                        <path d="M75 240 V20 H205"/>
+                        <path d="M75 55 L110 20"/>
+                        <path d="M205 20 V48"/>
+
+                    </g>
+
+                    <g id="partes-dibujo"
+                       fill="none"
+                       stroke="#713b13"
+                       stroke-width="5"
+                       stroke-linecap="round">
+
+                        <circle id="cabeza"
+                                cx="205" cy="72" r="22"
+                                style="display:none"/>
+
+                        <path id="cuerpo"
+                              d="M205 94 V165"
+                              style="display:none"/>
+
+                        <path id="brazo-izquierdo"
+                              d="M205 110 L170 140"
+                              style="display:none"/>
+
+                        <path id="brazo-derecho"
+                              d="M205 110 L240 140"
+                              style="display:none"/>
+
+                        <path id="pierna-izquierda"
+                              d="M205 165 L175 205"
+                              style="display:none"/>
+
+                        <path id="pierna-derecha"
+                              d="M205 165 L235 205"
+                              style="display:none"/>
+
+                        <path id="detalle"
+                              d="M197 68 L203 74 M213 68 L207 74"
+                              style="display:none"/>
+
+                    </g>
+                </svg>
+
+                <p class="categoria" id="categoria">
+                    Categoría: ...
+                </p>
+            </div>
+
+            <div class="seccion">
+                <h2>ADIVINA LA PALABRA</h2>
+
+                <div class="palabra" id="mascara">
+                    <span>Cargando...</span>
+                </div>
+
+                <h2>TECLADO</h2>
+
+                <div class="teclado" id="teclado" aria-label="Teclado de letras"></div>
+
+                <form class="entrada-palabra"
+                      id="form-palabra">
+
+                    <input
+                        type="text"
+                        id="intento-palabra"
+                        maxlength="100"
+                        placeholder="Escribe la palabra completa"
+                        autocomplete="off">
+
+                    <button class="boton" type="submit">
+                        PROBAR
+                    </button>
+                </form>
+
+            </div>
+
+        </section>
+
+        <div class="acciones">
+            <button class="boton pista"
+                    id="btn-pista"
+                    type="button">
+                USAR PISTA
+            </button>
+
+            <button class="boton abandonar"
+                    id="btn-abandonar"
+                    type="button">
+                ABANDONAR PARTIDA
+            </button>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <section id="resultado" aria-live="assertive" aria-modal="true" role="dialog">
+            <div class="resultado-contenido">
+                <img
+                    id="imagen-resultado"
+                    src=""
+                    alt="Resultado de la partida"
+                    decoding="async">
+
+                <h2 id="titulo-resultado"></h2>
+                <p id="palabra-final"></p>
+                <p id="puntaje-final"></p>
+
+                <a href="{% url 'juego:menu' %}" class="boton">
+                    VOLVER AL MENÚ
+                </a>
+            </div>
+        </section>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    "use strict";
+
+    // La pantalla de partida utiliza su propia música.
+    // Se cambia la fuente del reproductor global sin crear otro reproductor.
+    const musicaPartida = document.getElementById('musica-fondo');
+    const pistaJuego = "{% static 'audio/sonido_pista.mp3' %}";
+
+    if (musicaPartida && !musicaPartida.dataset.pistaPartida) {
+        musicaPartida.dataset.pistaPartida = 'true';
+
+        if (!musicaPartida.src.endsWith('/sonido_pista.mp3')) {
+            musicaPartida.src = pistaJuego;
+            musicaPartida.load();
+        }
+
+        musicaPartida.play().catch(() => {
+            // El navegador puede requerir una interacción del usuario.
+        });
+    }
+
+    const PARTIDA_ID = "{{ partida_id }}";
+
+    const URL_ESTADO =
+        "{% url 'juego:api_estado_partida' partida_id=partida_id %}";
+
+    const URL_ACCION =
+        "{% url 'juego:accion_partida' partida_id=partida_id %}";
+
+    const URL_ABANDONAR =
+        "{% url 'juego:salir_partida' partida_id=partida_id %}";
+
+    const ALFABETO = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+
+    let movimientos = 0;
+    let estadoActual = null;
+    let ocupado = false;
+    let finalizada = false;
+    let temporizadorIntervalo = null;
+    let sonidoFinalReproducido = false;
+
+    function reproducirEfecto(id) {
+        const sonido = document.getElementById(id);
+        if (!sonido) return;
+
+        sonido.currentTime = 0;
+        sonido.play().catch(() => {
+            // El navegador puede bloquear audio hasta una interacción.
+        });
+    }
+
+    const teclado = document.getElementById('teclado');
+
+    function obtenerCSRF() {
+        const fila = document.cookie
+            .split('; ')
+            .find(item => item.startsWith('csrftoken='));
+
+        return fila
+            ? decodeURIComponent(fila.split('=').slice(1).join('='))
+            : '';
+    }
+
+    function mostrarMensaje(texto) {
+        const elemento = document.getElementById('mensaje');
+        elemento.textContent = texto;
+        elemento.style.display = 'block';
+    }
+
+    function ocultarMensaje() {
+        document.getElementById('mensaje').style.display = 'none';
+    }
+
+    function crearTeclado() {
+        teclado.innerHTML = '';
+
+        for (const letra of ALFABETO) {
+            const boton = document.createElement('button');
+
+            boton.type = 'button';
+            boton.className = 'tecla';
+            boton.textContent = letra;
+            boton.dataset.letra = letra;
+
+            boton.addEventListener('click', () => {
+                enviarAccion('letra', {letra: letra});
+            });
+
+            teclado.appendChild(boton);
+        }
+    }
+
+    function actualizarTeclado(letras) {
+        const propuestas = new Set(letras || []);
+
+        document.querySelectorAll('.tecla').forEach(boton => {
+            boton.disabled =
+                finalizada ||
+                ocupado ||
+                propuestas.has(boton.dataset.letra);
+        });
+    }
+
+    function dibujarErrores(errores) {
+        const partes = [
+            'cabeza',
+            'cuerpo',
+            'brazo-izquierdo',
+            'brazo-derecho',
+            'pierna-izquierda',
+            'pierna-derecha',
+            'detalle'
+        ];
+
+        partes.forEach((id, indice) => {
+            document.getElementById(id).style.display =
+                indice < errores ? 'block' : 'none';
+        });
+    }
+
+    function dibujarPalabra(mascara) {
+        const contenedor = document.getElementById('mascara');
+        contenedor.innerHTML = '';
+
+        for (const caracter of (mascara || '')) {
+            const elemento = document.createElement('span');
+
+            elemento.className =
+                caracter === ' ' ? 'letra-oculta espacio' : 'letra-oculta';
+
+            elemento.textContent = caracter === '_' ? '' : caracter;
+
+            contenedor.appendChild(elemento);
+        }
+    }
+
+    function actualizarTemporizador(segundos) {
+        const elemento = document.getElementById('temporizador');
+
+        const minutos = Math.floor(segundos / 60);
+        const restantes = segundos % 60;
+
+        elemento.textContent =
+            String(minutos).padStart(2, '0') + ':' +
+            String(restantes).padStart(2, '0');
+
+        elemento.classList.toggle('urgente', segundos <= 15);
+    }
+
+    function mostrarResultado(partida) {
+        finalizada = true;
+        clearInterval(temporizadorIntervalo);
+
+        const ganada = partida.estado === 'GANADA';
+        const perdida = ['PERDIDA', 'TIEMPO_AGOTADO'].includes(partida.estado);
+        const abandonada = partida.estado === 'ABANDONADA';
+
+        const imagenesResultado = {
+            GANADA: "{% static 'images/resultados/victoria.png' %}",
+            PERDIDA: "{% static 'images/resultados/derrota.png' %}",
+            TIEMPO_AGOTADO: "{% static 'images/resultados/derrota.png' %}",
+            ABANDONADA: "{% static 'images/resultados/abandonaste.png' %}"
+        };
+
+        const panelResultado = document.getElementById('resultado');
+        const imagenResultado = document.getElementById('imagen-resultado');
+
+        imagenResultado.src =
+            imagenesResultado[partida.estado] || imagenesResultado.PERDIDA;
+        imagenResultado.alt = ganada
+            ? 'Victoria'
+            : abandonada
+                ? 'Partida abandonada'
+                : 'Partida perdida';
+
+        panelResultado.style.display = 'flex';
+
+        document.getElementById('titulo-resultado').textContent =
+            ganada ? '¡FELICIDADES, GANASTE!' :
+            abandonada ? 'PARTIDA ABANDONADA' : 'FIN DE LA PARTIDA';
+
+        // Reproducir el efecto correspondiente una sola vez.
+        if (!sonidoFinalReproducido) {
+            sonidoFinalReproducido = true;
+
+            if (ganada) {
+                reproducirEfecto('sonido-ganar');
+            } else if (perdida) {
+                reproducirEfecto('sonido-perder');
+                document.getElementById('partes-dibujo')
+                    .classList.add('personaje-derrotado');
+            } else if (partida.estado === 'ABANDONADA') {
+                reproducirEfecto('sonido-abandonar');
+            }
+        }
+
+        document.getElementById('palabra-final').textContent =
+            'La palabra era: ' + (partida.palabra || 'No disponible');
+
+        document.getElementById('puntaje-final').textContent =
+            'Puntuación obtenida: ' + (partida.puntaje ?? 0);
+
+        document.getElementById('btn-pista').disabled = true;
+        document.getElementById('btn-abandonar').disabled = true;
+
+        actualizarTeclado([]);
+    }
+
+    function actualizarPantalla(partida) {
+        estadoActual = partida;
+
+        movimientos = Number(partida.movimientos || 0);
+
+        dibujarPalabra(partida.mascara);
+
+        dibujarErrores(Number(partida.errores || 0));
+
+        document.getElementById('contador-errores').textContent =
+            `${partida.errores || 0} / ${partida.errores_maximos || 0}`;
+
+        document.getElementById('contador-pistas').textContent =
+            partida.pistas_disponibles ?? 0;
+
+        document.getElementById('categoria').textContent =
+            partida.categoria
+                ? 'Categoría: ' + partida.categoria
+                : 'Categoría: No disponible';
+
+        actualizarTemporizador(
+            Number(partida.segundos_restantes || 0)
+        );
+
+        actualizarTeclado(partida.letras_propuestas || []);
+
+        document.getElementById('btn-pista').disabled =
+            finalizada || ocupado ||
+            Number(partida.pistas_disponibles || 0) <= 0;
+
+        if (['GANADA', 'PERDIDA', 'TIEMPO_AGOTADO', 'ABANDONADA']
+            .includes(partida.estado)) {
+            mostrarResultado(partida);
+        }
+    }
+
+    async function consultarEstado() {
+        const respuesta = await fetch(URL_ESTADO, {
+            method: 'GET',
+            headers: {'X-Requested-With': 'XMLHttpRequest'}
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.ok) {
+            throw new Error(
+                resultado.mensaje || 'No se pudo consultar la partida.'
+            );
+        }
+
+        actualizarPantalla(resultado.partida);
+    }
+
+    async function enviarAccion(tipo, datos = {}) {
+        if (ocupado || finalizada) return;
+
+        ocupado = true;
+        ocultarMensaje();
+        actualizarTeclado(estadoActual?.letras_propuestas || []);
+
+        try {
+            const respuesta = await fetch(URL_ACCION, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': obtenerCSRF()
+                },
+                body: JSON.stringify({
+                    numero: movimientos + 1,
+                    tipo: tipo,
+                    datos: datos
+                })
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.ok) {
+                throw new Error(
+                    resultado.mensaje || 'No se pudo procesar la acción.'
+                );
+            }
+
+            actualizarPantalla(resultado.partida);
+
+            if (resultado.partida.mensaje) {
+                mostrarMensaje(resultado.partida.mensaje);
+            }
+
+        } catch (error) {
+            mostrarMensaje(error.message);
+
+        } finally {
+            ocupado = false;
+
+            if (estadoActual) {
+                actualizarTeclado(
+                    estadoActual.letras_propuestas || []
+                );
+
+                document.getElementById('btn-pista').disabled =
+                    finalizada ||
+                    Number(estadoActual.pistas_disponibles || 0) <= 0;
+            }
+        }
+    }
+
+    document.getElementById('form-palabra')
+        .addEventListener('submit', event => {
+
+            event.preventDefault();
+
+            const campo = document.getElementById('intento-palabra');
+            const texto = campo.value.trim();
+
+            if (!texto) {
+                mostrarMensaje('Escribe una palabra antes de enviarla.');
+                return;
+            }
+
+            enviarAccion('palabra', {texto: texto});
+            campo.value = '';
+        });
+
+    document.getElementById('btn-pista')
+        .addEventListener('click', () => {
+            enviarAccion('pista', {});
+        });
+
+    document.getElementById('btn-abandonar')
+        .addEventListener('click', async () => {
+
+            if (ocupado || finalizada) return;
+
+            if (!confirm('¿Seguro que deseas abandonar esta partida?')) {
+                return;
+            }
+
+            ocupado = true;
+
+            try {
+                const respuesta = await fetch(URL_ABANDONAR, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': obtenerCSRF()
+                    }
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok || !resultado.ok) {
+                    throw new Error(
+                        resultado.mensaje || 'No se pudo abandonar la partida.'
+                    );
+                }
+
+                actualizarPantalla(resultado.partida);
+
+            } catch (error) {
+                mostrarMensaje(error.message);
+
+            } finally {
+                ocupado = false;
+            }
+        });
+
+    crearTeclado();
+
+    consultarEstado()
+        .then(() => {
+            if (!finalizada) {
+                temporizadorIntervalo = setInterval(async () => {
+                    if (ocupado || finalizada) return;
+
+                    try {
+                        await consultarEstado();
+                    } catch (error) {
+                        mostrarMensaje(error.message);
+                    }
+                }, 1000);
+            }
+        })
+        .catch(error => mostrarMensaje(error.message));
+
+
+})();
+</script>
+{% endblock %}
+<a href="javascript:history.back()" class="boton-retroceso">
+    &lt; VOLVER
+</a>

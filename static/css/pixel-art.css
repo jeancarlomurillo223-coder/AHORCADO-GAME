@@ -1,0 +1,303 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --pixel-brown: #713b13;
+    --pixel-dark: #48240e;
+    --pixel-gold: #ffd45e;
+    --pixel-orange: #e99a22;
+    --pixel-cream: #f9e6bd;
+}
+
+/* =========================================
+   DESPLAZAMIENTO GLOBAL
+   ========================================= */
+
+html {
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+#contenido-principal {
+    min-height: 100vh;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Evitar que los contenedores bloqueen el scroll */
+.auth-page,
+.auth-panel,
+.contenedor,
+.panel,
+.estadisticas-container,
+.contenedor-estadisticas,
+.resumen-container {
+    max-height: none !important;
+}
+
+/* =========================================
+   CONTROLES DE AUDIO
+   ========================================= */
+
+#reproductor-global {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 99999;
+}
+
+.controles-audio {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    background: var(--pixel-cream);
+    border: 4px solid var(--pixel-brown);
+    box-shadow: 5px 5px 0 var(--pixel-dark);
+    color: #573316;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.controles-audio button {
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border: 3px solid var(--pixel-brown);
+    border-radius: 0;
+    background: var(--pixel-gold);
+    color: #47250b;
+    font-size: 18px;
+    font-weight: 900;
+    box-shadow: 4px 4px 0 var(--pixel-dark);
+    cursor: pointer;
+}
+
+.controles-audio button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--pixel-dark);
+}
+
+.control-volumen {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 125px;
+}
+
+.control-volumen label {
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.control-volumen input {
+    width: 100%;
+    accent-color: #b96b18;
+    cursor: pointer;
+}
+
+.control-volumen small {
+    font-size: 10px;
+    text-align: center;
+}
+
+/* =========================================
+   ESTILO PIXEL ART GLOBAL
+   ========================================= */
+
+button,
+a.boton,
+.boton,
+.tecla,
+.nivel,
+.btn-jugar {
+    font-family: 'Press Start 2P', monospace !important;
+    border: 3px solid var(--pixel-brown) !important;
+    border-radius: 0 !important;
+    box-shadow:
+        4px 4px 0 var(--pixel-dark),
+        6px 6px 0 #0005 !important;
+    image-rendering: pixelated;
+    cursor: pointer;
+    transition: transform 0.08s linear, filter 0.08s linear;
+}
+
+button:hover:not(:disabled),
+a.boton:hover,
+.boton:hover,
+.tecla:hover:not(:disabled),
+.nivel:hover,
+.btn-jugar:hover {
+    filter: brightness(1.12);
+}
+
+button:active:not(:disabled),
+a.boton:active,
+.boton:active,
+.tecla:active:not(:disabled),
+.nivel:active,
+.btn-jugar:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--pixel-dark) !important;
+}
+
+button:disabled,
+.tecla:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+    html,
+    body {
+        overflow-y: auto !important;
+    }
+
+    #contenido-principal {
+        width: 100%;
+        min-height: 100vh;
+    }
+}
+
+@media (max-width: 600px) {
+    #reproductor-global {
+        top: 8px;
+        right: 8px;
+    }
+
+    .controles-audio {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .controles-audio button {
+        width: 35px;
+        height: 35px;
+    }
+
+    .control-volumen {
+        min-width: 85px;
+    }
+    /* BOTÓN DE RETROCESO PIXEL ART */
+.boton-retroceso {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 99998;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 18px;
+    background: #ffd45e;
+    color: #47250b;
+
+    border: 3px solid #713b13;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #48240e;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    text-decoration: none;
+    cursor: pointer;
+    image-rendering: pixelated;
+}
+
+.boton-retroceso:hover {
+    filter: brightness(1.12);
+}
+
+.boton-retroceso:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #48240e;
+}
+
+@media (max-width: 600px) {
+    .boton-retroceso {
+        top: 10px;
+        left: 10px;
+        padding: 10px;
+        font-size: 9px;
+    }
+}
+/* BOTÓN VOLVER PIXEL ART */
+#btn-volver-pixel {
+    position: fixed !important;
+    top: 28px !important;
+    left: 28px !important;
+    z-index: 100000 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    min-width: 170px !important;
+    padding: 15px 18px !important;
+
+    background: #f5b735 !important;
+    background-image: linear-gradient(
+        to bottom,
+        #ffdc70 0%,
+        #f5b735 55%,
+        #e99a22 100%
+    ) !important;
+
+    color: #48240e !important;
+    border: 4px solid #713b13 !important;
+    border-radius: 0 !important;
+
+    box-shadow:
+        4px 4px 0 #48240e,
+        7px 7px 0 rgba(0, 0, 0, 0.35) !important;
+
+    font-family: 'Press Start 2P', monospace !important;
+    font-size: 10px !important;
+    font-weight: normal !important;
+    line-height: 1.6 !important;
+
+    text-decoration: none !important;
+    text-align: center !important;
+    cursor: pointer;
+}
+
+#btn-volver-pixel:hover {
+    background: #ffdc70 !important;
+    color: #48240e !important;
+    filter: brightness(1.08);
+}
+
+#btn-volver-pixel:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #48240e !important;
+}
+
+#btn-volver-pixel span {
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    #btn-volver-pixel {
+        top: 12px !important;
+        left: 12px !important;
+        min-width: 135px !important;
+        padding: 11px !important;
+        font-size: 8px !important;
+    }
+}
+}

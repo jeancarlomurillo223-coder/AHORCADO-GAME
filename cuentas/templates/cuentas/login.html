@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iniciar sesión | AHORCADO GAME{% endblock %}
+
+{% block extra_head %}
+<style>
+    .auth-page, .auth-page * {
+        box-sizing: border-box;
+    }
+
+    .auth-page {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 110px 20px 35px;
+        background:
+            linear-gradient(rgba(8, 31, 39, .58), rgba(8, 31, 39, .72)),
+            url("{% static 'backgrounds/fondo_inicio.png' %}") center / cover fixed;
+        font-family: "Courier New", monospace;
+        image-rendering: pixelated;
+    }
+
+    .auth-panel {
+        width: min(100%, 540px);
+        padding: 34px;
+        background: #f9e6bd;
+        border: 6px solid #713b13;
+        border-radius: 0;
+        box-shadow: 8px 8px 0 #48240e, 0 16px 35px rgba(0,0,0,.45);
+        color: #573316;
+    }
+
+    .auth-panel h1 {
+        color: #713b13;
+        text-align: center;
+        font-family: "Courier New", monospace;
+        font-size: clamp(23px, 4vw, 32px);
+        font-weight: 900;
+        line-height: 1.25;
+        margin: 0 0 10px;
+        text-shadow: 3px 3px 0 #e8b85c;
+        letter-spacing: 1px;
+    }
+
+    .auth-subtitle {
+        text-align: center;
+        margin: 0 0 30px;
+        color: #755333;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .auth-field {
+        margin-bottom: 21px;
+    }
+
+    .auth-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #573316;
+        font-size: 14px;
+        font-weight: 900;
+    }
+
+    .auth-field input {
+        display: block;
+        width: 100%;
+        min-height: 49px;
+        padding: 12px 14px;
+        border: 3px solid #b8874c;
+        border-radius: 0;
+        background: #fffaf0;
+        color: #38200e;
+        font-family: "Courier New", monospace;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .auth-field input:focus {
+        border-color: #e99a22;
+        box-shadow: 4px 4px 0 #713b13;
+    }
+
+    .auth-errors, .auth-panel .errorlist {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        color: #a32222;
+        font-size: 12px;
+        font-weight: bold;
+        line-height: 1.5;
+    }
+
+    .auth-nonfield-errors {
+        margin: 12px 0;
+        padding: 10px;
+        border: 2px solid #a32222;
+        background: #ffe0d5;
+        color: #8c1717;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .auth-submit {
+        display: block;
+        width: 100%;
+        min-height: 58px;
+        margin-top: 12px;
+        padding: 14px;
+        border: 4px solid #713b13;
+        border-radius: 0;
+        background: linear-gradient(#ffd45e, #e99a22);
+        color: #47250b;
+        font-family: "Courier New", monospace;
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        cursor: pointer;
+        box-shadow: 5px 5px 0 #48240e;
+        transition: transform .08s linear, box-shadow .08s linear, filter .08s linear;
+    }
+
+    .auth-submit:hover {
+        filter: brightness(1.08);
+    }
+
+    .auth-submit:active {
+        transform: translate(4px, 4px);
+        box-shadow: 1px 1px 0 #48240e;
+    }
+
+    .auth-link {
+        margin: 28px 0 0;
+        text-align: center;
+        color: #755333;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .auth-link a {
+        color: #9a5715;
+        font-weight: 900;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .auth-page {
+            align-items: flex-start;
+            padding: 105px 14px 30px;
+            background-attachment: scroll;
+        }
+
+        .auth-panel {
+            padding: 25px 20px;
+            box-shadow: 5px 5px 0 #48240e;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-panel">
+        <h1>AHORCADO GAME</h1>
+        <p class="auth-subtitle">Continúa tu aventura</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="auth-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="auth-errors">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-nonfield-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button class="auth-submit" type="submit">INICIAR SESIÓN</button>
+        </form>
+
+        <p class="auth-link">
+            ¿Todavía no tienes cuenta?
+            <a href="{% url 'cuentas:registro' %}">Registrarme</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+<a href="javascript:history.back()" class="boton-retroceso">
+    &lt; VOLVER
+</a>

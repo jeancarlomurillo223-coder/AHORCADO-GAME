@@ -1,0 +1,462 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Instrucciones | AHORCADO GAME{% endblock %}
+
+{% block extra_head %}
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        min-height: 100vh;
+        background:
+            linear-gradient(
+                rgba(16, 43, 54, 0.55),
+                rgba(16, 43, 54, 0.68)
+            ),
+            url("{% static 'backgrounds/fondo_inicio.png' %}")
+            center center / cover fixed no-repeat;
+        font-family: Arial, sans-serif;
+    }
+
+    #contenido-principal {
+        width: 100%;
+        min-height: 100vh;
+        padding: 105px 20px 45px;
+    }
+
+    .instrucciones-container {
+        width: min(100%, 1050px);
+        margin: 0 auto;
+        padding: 35px;
+        background: #f9e6bd;
+        border: 5px solid #713b13;
+        box-shadow:
+            0 8px 0 #48240e,
+            0 15px 35px #0008;
+    }
+
+    .encabezado {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .encabezado h1 {
+        margin: 0 0 15px;
+        color: #713b13;
+        font-family: 'Press Start 2P', monospace;
+        font-size: clamp(17px, 3vw, 27px);
+        line-height: 1.8;
+        text-shadow: 3px 3px #e8b85c;
+    }
+
+    .encabezado p {
+        color: #755333;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .seccion-instruccion {
+        margin-bottom: 22px;
+        padding: 22px;
+        background: #fff2d8;
+        border: 3px solid #bd8746;
+        box-shadow: 4px 4px 0 #713b13;
+    }
+
+    .seccion-instruccion h2 {
+        margin: 0 0 15px;
+        color: #713b13;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .seccion-instruccion p {
+        margin: 8px 0;
+        color: #674321;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .seccion-instruccion ul {
+        margin: 10px 0 0;
+        padding-left: 25px;
+        color: #674321;
+    }
+
+    .seccion-instruccion li {
+        margin-bottom: 9px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .nivel {
+        margin-top: 12px;
+        padding: 15px;
+        border: 2px solid #a66b2b;
+        background: #f3d39c;
+    }
+
+    .nivel strong {
+        display: block;
+        margin-bottom: 7px;
+        color: #713b13;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 11px;
+    }
+
+    .nota {
+        padding: 15px;
+        background: #f5d7a0;
+        border-left: 5px solid #d68a20;
+    }
+
+    .volver-menu {
+        display: block;
+        width: fit-content;
+        margin: 35px auto 5px;
+        padding: 15px 24px;
+        background: linear-gradient(180deg, #ffd45e, #e99a22);
+        color: #47250b;
+        border: 3px solid #713b13;
+        border-radius: 0;
+        box-shadow: 4px 4px 0 #48240e;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 10px;
+        line-height: 1.8;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .volver-menu:hover {
+        color: #47250b;
+        filter: brightness(1.12);
+    }
+
+    .volver-menu:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 #48240e;
+    }
+
+    @media (max-width: 600px) {
+        #contenido-principal {
+            padding: 100px 12px 30px;
+        }
+
+        .instrucciones-container {
+            padding: 20px 14px;
+        }
+
+        .seccion-instruccion {
+            padding: 16px;
+        }
+
+        .seccion-instruccion h2 {
+            font-size: 10px;
+        }
+
+        .seccion-instruccion p,
+        .seccion-instruccion li {
+            font-size: 13px;
+        }
+
+        .volver-menu {
+            font-size: 8px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="instrucciones-container">
+
+    <header class="encabezado">
+        <h1>INSTRUCCIONES</h1>
+        <p>
+            Aprende cómo jugar AHORCADO GAME y conoce cada una
+            de sus pantallas.
+        </p>
+    </header>
+
+    <article class="seccion-instruccion">
+        <h2>01. INICIO DE SESIÓN</h2>
+
+        <p>
+            Para comenzar a jugar necesitas ingresar a tu cuenta.
+        </p>
+
+        <ul>
+            <li>Escribe tu nombre de usuario.</li>
+            <li>Introduce tu contraseña.</li>
+            <li>Presiona el botón INICIAR SESIÓN.</li>
+            <li>Si todavía no tienes una cuenta, selecciona REGISTRARME.</li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>02. REGISTRO DE USUARIO</h2>
+
+        <p>
+            Si eres un jugador nuevo, puedes crear una cuenta
+            desde la pantalla de registro.
+        </p>
+
+        <ul>
+            <li>Ingresa un nombre de usuario.</li>
+            <li>Escribe tu correo electrónico.</li>
+            <li>Indica tu alias de jugador.</li>
+            <li>Crea una contraseña que cumpla los requisitos indicados.</li>
+            <li>Confirma tu contraseña.</li>
+            <li>Presiona REGISTRARME para crear tu cuenta.</li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>03. MENÚ PRINCIPAL</h2>
+
+        <p>
+            Desde el menú principal puedes acceder a las funciones
+            principales del juego.
+        </p>
+
+        <ul>
+            <li>
+                <strong>COMENZAR PARTIDA:</strong>
+                permite iniciar una nueva aventura.
+            </li>
+            <li>
+                <strong>MIS ESTADÍSTICAS:</strong>
+                muestra tu progreso, resultados e historial.
+            </li>
+            <li>
+                <strong>INSTRUCCIONES:</strong>
+                abre esta guía para consultar cómo funciona el juego.
+            </li>
+            <li>
+                <strong>CERRAR SESIÓN:</strong>
+                termina tu sesión de usuario.
+            </li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>04. SELECCIÓN DE DIFICULTAD</h2>
+
+        <p>
+            Antes de comenzar una partida debes elegir el nivel
+            de dificultad. Cada nivel tiene sus propias condiciones.
+        </p>
+
+        <div class="nivel">
+            <strong>FÁCIL</strong>
+            7 errores disponibles, 120 segundos y 2 pistas.
+        </div>
+
+        <div class="nivel">
+            <strong>NORMAL</strong>
+            6 errores disponibles, 100 segundos y 1 pista.
+        </div>
+
+        <div class="nivel">
+            <strong>DIFÍCIL</strong>
+            5 errores disponibles, 90 segundos y sin pistas.
+        </div>
+
+        <p>
+            Selecciona el nivel que prefieras para iniciar la partida.
+        </p>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>05. PANTALLA DE JUEGO</h2>
+
+        <p>
+            El objetivo es descubrir la palabra oculta antes de
+            agotar los errores permitidos o el tiempo disponible.
+        </p>
+
+        <ul>
+            <li>
+                <strong>TIEMPO RESTANTE:</strong>
+                muestra cuánto tiempo tienes para completar la palabra.
+            </li>
+            <li>
+                <strong>ERRORES:</strong>
+                indica cuántos intentos incorrectos llevas.
+            </li>
+            <li>
+                <strong>PISTAS DISPONIBLES:</strong>
+                muestra las pistas que puedes utilizar.
+            </li>
+            <li>
+                <strong>PROGRESO DEL JUEGO:</strong>
+                muestra el avance del dibujo según los errores cometidos.
+            </li>
+            <li>
+                <strong>ADIVINA LA PALABRA:</strong>
+                presenta los espacios correspondientes a las letras ocultas.
+            </li>
+            <li>
+                <strong>TECLADO:</strong>
+                permite seleccionar letras para intentar descubrir la palabra.
+            </li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>06. CÓMO ADIVINAR</h2>
+
+        <ul>
+            <li>Selecciona una letra del teclado disponible.</li>
+            <li>Si la letra pertenece a la palabra, aparecerá en su posición correspondiente.</li>
+            <li>Si no pertenece a la palabra, se registrará un error.</li>
+            <li>Las letras utilizadas dejarán de estar disponibles.</li>
+            <li>También puedes escribir una palabra completa en el campo correspondiente y presionar PROBAR.</li>
+            <li>Debes completar la palabra antes de agotar tus oportunidades.</li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>07. USO DE PISTAS</h2>
+
+        <p>
+            Si el nivel seleccionado permite utilizar pistas,
+            puedes presionar el botón USAR PISTA.
+        </p>
+
+        <ul>
+            <li>Las pistas disponibles dependen de la dificultad.</li>
+            <li>Al utilizar una pista, se descuenta su costo de tu puntuación.</li>
+            <li>En dificultad DIFÍCIL no se permiten pistas.</li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>08. RESULTADOS DE LA PARTIDA</h2>
+
+        <p>Una partida puede terminar de diferentes maneras:</p>
+
+        <ul>
+            <li>
+                <strong>VICTORIA:</strong>
+                descubres correctamente la palabra antes de perder.
+            </li>
+            <li>
+                <strong>DERROTA:</strong>
+                agotas los errores permitidos.
+            </li>
+            <li>
+                <strong>TIEMPO AGOTADO:</strong>
+                el contador llega a cero antes de completar la palabra.
+            </li>
+            <li>
+                <strong>ABANDONADA:</strong>
+                decides salir de la partida utilizando el botón correspondiente.
+            </li>
+        </ul>
+
+        <p>
+            Al finalizar se registra el resultado de la partida
+            y la puntuación correspondiente.
+        </p>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>09. SISTEMA DE PUNTUACIÓN</h2>
+
+        <p>
+            La puntuación de una victoria considera el tiempo restante,
+            los errores que no utilizaste, las pistas consumidas
+            y el multiplicador de dificultad.
+        </p>
+
+        <ul>
+            <li>Resolver la palabra correctamente permite obtener puntos.</li>
+            <li>Los errores no utilizados influyen en la puntuación.</li>
+            <li>El tiempo restante también influye en el resultado.</li>
+            <li>Las pistas utilizadas reducen la puntuación.</li>
+            <li>Los niveles más difíciles tienen un multiplicador mayor.</li>
+            <li>Las partidas no ganadas no generan puntos de victoria.</li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>10. MIS ESTADÍSTICAS</h2>
+
+        <p>
+            En esta sección puedes consultar tu rendimiento
+            y revisar los resultados de tus partidas.
+        </p>
+
+        <ul>
+            <li>
+                <strong>PARTIDAS JUGADAS:</strong>
+                total de partidas registradas.
+            </li>
+            <li>
+                <strong>VICTORIAS Y DERROTAS:</strong>
+                cantidad de resultados obtenidos.
+            </li>
+            <li>
+                <strong>TIEMPO AGOTADO Y ABANDONADAS:</strong>
+                partidas que finalizaron por esas razones.
+            </li>
+            <li>
+                <strong>PORCENTAJE DE VICTORIAS:</strong>
+                proporción de partidas ganadas.
+            </li>
+            <li>
+                <strong>PUNTOS ACUMULADOS:</strong>
+                suma de los puntos obtenidos.
+            </li>
+            <li>
+                <strong>MEJOR PUNTUACIÓN:</strong>
+                tu resultado más alto.
+            </li>
+            <li>
+                <strong>GRÁFICOS:</strong>
+                representan tus resultados, puntuaciones por dificultad
+                y evolución de tus puntos.
+            </li>
+            <li>
+                <strong>HISTORIAL:</strong>
+                permite revisar tus partidas anteriores.
+            </li>
+        </ul>
+    </article>
+
+    <article class="seccion-instruccion">
+        <h2>11. RECOMENDACIONES</h2>
+
+        <ul>
+            <li>Administra bien el tiempo disponible.</li>
+            <li>Evita repetir letras que ya hayas seleccionado.</li>
+            <li>Utiliza las pistas estratégicamente.</li>
+            <li>Presta atención a la categoría cuando esté disponible.</li>
+            <li>Intenta resolver la palabra con la menor cantidad de errores.</li>
+        </ul>
+
+        <p class="nota">
+            Recuerda: el objetivo es descubrir la palabra oculta
+            antes de quedarte sin tiempo o intentos.
+        </p>
+    </article>
+
+    <a href="{% url 'juego:menu' %}" class="volver-menu">
+        VOLVER AL MENÚ
+    </a>
+
+</section>
+
+{% endblock %}

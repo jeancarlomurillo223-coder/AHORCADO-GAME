@@ -1,0 +1,132 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AHORCADO GAME{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/pixel-art.css' %}">
+
+    <style>
+        /* BOTÓN DE RETROCESO PIXEL ART */
+        #btn-volver-pixel {
+            all: unset;
+            position: fixed;
+            top: 28px;
+            left: 28px;
+            z-index: 100000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            width: 175px;
+            box-sizing: border-box;
+            padding: 14px 12px;
+
+            background: linear-gradient(
+                180deg,
+                #ffdc70 0%,
+                #f5b735 65%,
+                #df8c19 100%
+            );
+
+            color: #48240e;
+            border: 4px solid #713b13;
+            border-radius: 0;
+            box-shadow: 5px 5px 0 #48240e;
+
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            line-height: 1.5;
+            text-decoration: none;
+            text-align: center;
+
+            cursor: pointer;
+            image-rendering: pixelated;
+            transition: filter 0.1s, transform 0.1s;
+        }
+
+        #btn-volver-pixel:hover {
+            color: #48240e;
+            background: linear-gradient(
+                180deg,
+                #ffe99b 0%,
+                #ffca4d 65%,
+                #e99a22 100%
+            );
+            filter: brightness(1.08);
+        }
+
+        #btn-volver-pixel:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 #48240e;
+        }
+
+        #btn-volver-pixel span {
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            #btn-volver-pixel {
+                top: 12px;
+                left: 12px;
+                width: 145px;
+                padding: 11px 8px;
+                font-size: 8px;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.es2017-umd.js"></script>
+    <script src="{% static 'js/audio-global.js' %}" defer></script>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body data-music-src="{% block music_src %}{% static 'audio/musica_principal.mp3' %}{% endblock %}">
+
+    {% if request.path != '/' %}
+        <a href="javascript:history.back()" id="btn-volver-pixel">
+            <span>◀</span> VOLVER
+        </a>
+    {% endif %}
+
+    <div id="reproductor-global" data-turbo-permanent>
+        <audio id="musica-fondo" loop preload="auto"></audio>
+
+        <div class="controles-audio">
+            <button type="button" id="btn-musica" aria-label="Pausar música">
+                &#10074;&#10074;
+            </button>
+
+            <button type="button" id="btn-silencio" aria-label="Silenciar música">
+                &#9834;
+            </button>
+
+            <div class="control-volumen">
+                <label for="volumen-musica">VOLUMEN</label>
+                <input type="range" id="volumen-musica"
+                       min="0" max="1" step="0.01" value="0.35">
+                <small id="estado-musica">Música activada</small>
+            </div>
+        </div>
+    </div>
+
+    <audio id="sonido-boton" src="{% static 'audio/sonido_boton.mp3' %}" preload="auto"></audio>
+    <audio id="sonido-ganar" src="{% static 'audio/sonido_ganar.mp3' %}" preload="auto"></audio>
+    <audio id="sonido-perder" src="{% static 'audio/sonido_perder.mp3' %}" preload="auto"></audio>
+    <audio id="sonido-abandonar" src="{% static 'audio/sonido_abandonar.mp3' %}" preload="auto"></audio>
+
+    <main id="contenido-principal">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
